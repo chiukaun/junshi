@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/find.py:*)",
+      "Bash(python3 tools/verify.py:*)"
+    ]
+  }
+}

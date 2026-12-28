@@ -1,0 +1,21 @@
+This repository contains material under several licenses.
+
+1. Code and documentation (everything outside 典籍/, plus 典籍/改字.md)
+   Dedicated to the public domain under CC0 1.0 Universal.
+   https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+2. 典籍/論語, 典籍/易經
+   The classical texts are in the public domain. The digitization, punctuation and
+   paragraphing come from the Kanseki Repository (漢籍リポジトリ, https://github.com/kanripo)
+   and are licensed under CC BY-SA 4.0. Attribute "Kanseki Repository 漢籍リポジトリ" and share alike.
+   https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+3. 典籍/韓非子, 典籍/鬼谷子
+   The classical texts are in the public domain. Punctuation and paragraphing come from
+   Chinese Wikisource (維基文庫, https://zh.wikisource.org) and are licensed under
+   CC BY-SA 4.0. Attribute "維基文庫 Wikisource" and share alike.
+   https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+4. 典籍/三字經
+   From chinese-poetry (https://github.com/chinese-poetry/chinese-poetry), MIT License.
+   Full text: 典籍/三字經/LICENSE-chinese-poetry-MIT.txt
