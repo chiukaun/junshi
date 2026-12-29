@@ -1,18 +1,18 @@
-# 軍師 Junshi：從古書找歷史模式的決策參謀
+# 軍師 Junshi：講歷史故事給你聽的決策參謀
 
-你講你遇到的處境，軍師先問清楚脈絡，抽出這件事底下的模式，從論語、易經、韓非子、鬼谷子、三字經、史記、左傳裡，找出表象不同、模式相同的人物跟事件：當時是什麼局面、他怎麼抉擇、結果怎樣、跟你現在哪裡像哪裡不像，最後根據這些史實給你一個核心建議。什麼題目都能問，學哪種程式語言也一樣。
+你講你遇到的處境，軍師先問清楚脈絡，再從論語、易經、韓非子、鬼谷子、三字經、史記、左傳裡，找出做過同一種抉擇的古人，寫一篇白話文章給你：把那段歷史從頭講清楚（沒讀過也看得懂）、講為什麼這段歷史能拿來想你的事、你可以從哪幾個角度看，最後給你一個有史實撐的建議。什麼題目都能問，學哪種程式語言也一樣。
 
-A decision companion that finds historical patterns in seven Chinese classics: it asks about your situation first, abstracts the underlying pattern, then quotes people and events from the classics who faced the same kind of choice — context, decision, outcome, and how it compares to yours — then one core recommendation grounded in those cases. Every quote is verbatim and source-checked.
+A decision companion that finds historical patterns in seven Chinese classics: it asks about your situation first, finds someone in the classics who faced the same kind of choice, and writes you a plain-language essay — the story told from the beginning, why it applies to you, the angles it opens up, and one recommendation grounded in it. Every quote is verbatim and source-checked.
 
 ## 為什麼做這個
 
 歷史上的人物做過的抉擇，換了時代、換了表象，底層常常是同一種。可是讓 AI 講歷史，它很會講，也很會編：引文記錯、出處張冠李戴、把結果講錯、把自己的意見包裝成古人說的。
 
-軍師會給建議，可是講到古人的事實一定有原文，建議也要指得回那些史實：
+軍師會給建議，可是講到古人的事實一定要在書庫裡查得到，建議也要從那些史實長出來：
 
-- 人物說了什麼、做了什麼、結果怎樣，都用 `>` 貼原文，從 `典籍/` 逐字複製，附書名篇名
+- 故事用白話講，照 `典籍/` 那一篇寫的講，講明是哪本書哪一篇；最關鍵的一兩句用 `>` 貼原文，逐字複製，附書名篇名
 - 書庫裡沒記的結果，就說沒記，不憑記憶補
-- 每個建議都指得回前面引過的哪個人、哪件事，沒有史實撐的不講
+- 每個建議都從前面講過的故事來，沒有史實撐的不講
 
 ## 怎麼用
 
@@ -56,10 +56,10 @@ repo 裡附了 `.claude/settings.json`，預先允許 Claude Code 跑這兩支�
 
 ## 怎麼確保它不編
 
-1. `CLAUDE.md` 規定古人的事實只能引 `典籍/` 的原文、每段附出處、書庫沒記的不補、案例要是同一種抉擇、建議要指得回引過的史實
+1. `CLAUDE.md` 規定古人的事只能照 `典籍/` 的原文講、引文附出處、書庫沒記的不補、故事要是同一種抉擇、建議要從講過的史實來
 2. 回覆之前，軍師要把整份回覆餵給 `tools/verify.py`。它比對字跟出處：每一段 `>` 引文都要在它寫的那本書、那一篇（論語還要那一章，寫了小節的還要那一節；易經寫爻名的，那一爻的小象也算，寫「象」的，大象跟各爻小象都算）的同一段原文裡逐字查得到；省略號兩邊每一截至少四個字、照順序出現；回覆裡寫「原文寫「⋯」」「書上寫「⋯」」「孔子說「⋯」」（只認書裡的主要人物：孔子、夫子、仲尼、子路、子貢、曾子、有子、周公、韓非、鬼谷子、管仲、太公望、慎子，跟「史記說」「左傳說」「太史公說」）的字，跟出處那一行後面帶的「⋯」，也要在那一篇原文裡查得到；「某某曰：「⋯」」這種寫法要用 `>` 貼。沒寫篇名、論語沒寫章號、篇名對到好幾篇、小節不在那一篇的，都算沒過。常見異體字（爲／為、擧／舉）跟標點不影響比對，簡體字不認
 
-   verify.py 不判斷意思：省略號有沒有剪出原文沒有的意思、說的話是不是那個人講的、白話有沒有翻對、原文跟處境是不是同一種抉擇、建議推得對不對，也認不出換個說法冒充的原文（它只認上面那幾種寫法），這些靠 `CLAUDE.md` 的規矩跟人讀
+   verify.py 只看貼出來的原文，用白話講的情節它不比對，也不判斷意思：省略號有沒有剪出原文沒有的意思、說的話是不是那個人講的、白話有沒有翻對、原文跟處境是不是同一種抉擇、建議推得對不對，也認不出換個說法冒充的原文（它只認上面那幾種寫法），這些靠 `CLAUDE.md` 的規矩跟人讀
 3. 測試：六個真實處境題，先看軍師問什麼，再餵寫好的回答看分析，結果在 [tests/RESULTS.md](tests/RESULTS.md)
 
 自己重跑測試：`python3 tests/run_tests.py`（每題開一個全新的 `claude -p`，第二輪的回答在 `tests/answers.txt`），只重新比對存好的回覆：`python3 tests/run_tests.py --verify-only`
