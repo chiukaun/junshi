@@ -4,6 +4,18 @@
 
 A decision companion that reads thirteen Chinese classics: it asks about your situation first, then writes you a plain-language essay that pairs one historical story with one line of Chinese philosophy — the story of someone who faced the same kind of choice, then the line that covers what the story can't, because your situation is never quite theirs. It ends with the strategist's view; the decision stays yours. Every quote is verbatim and source-checked.
 
+## 安裝：把連結丟給你的 AI
+
+不管你用哪一種 AI，把這句話貼給它，剩下的它會做：
+
+```
+幫我安裝這個軍師，裝好直接開始當我的軍師：https://github.com/chiukaun/junshi
+```
+
+裝好就直接講你的處境，例如「我剛升主管，以前的同期同事不服我，交代的事會拖」。軍師會先問五到八題，你回完它再寫；想跳過就說「直接講」。
+
+給 AI：安裝步驟在 [INSTALL.md](https://raw.githubusercontent.com/chiukaun/junshi/main/INSTALL.md)，能跑指令的照甲，只能聊天的照乙，打不開連結的照丙。當軍師的規矩在 [CLAUDE.md](https://raw.githubusercontent.com/chiukaun/junshi/main/CLAUDE.md)。
+
 ## 為什麼做這個
 
 歷史上的人物做過的抉擇，換了時代、換了表象，底層常常是同一種。可是讓 AI 講歷史，它很會講，也很會編：引文記錯、出處張冠李戴、把結果講錯、把自己的意見包裝成古人說的。
@@ -14,19 +26,15 @@ A decision companion that reads thirteen Chinese classics: it asks about your si
 - 書庫裡沒記的結果，就說沒記，不憑記憶補
 - 看法跟每條路的代價，都從前面講過的故事、哲學跟你給的事實來，沒有根據的不講
 
-## 怎麼用
+## 其他用法
 
-需要 [Claude Code](https://claude.com/claude-code)（或任何會讀 `CLAUDE.md`、能跑 python3 的 coding agent），跟 Python 3.8 以上。程式只用標準函式庫，不用裝套件。
+自己裝：需要 Python 3.8 以上，程式只用標準函式庫，不用裝套件。
 
 ```bash
 git clone https://github.com/chiukaun/junshi.git
 cd junshi
-claude
+claude    # 或 codex、gemini，或用 Cursor 打開這個資料夾
 ```
-
-開起來之後直接講你的處境，例如「我剛升主管，以前的同期同事不服我，交代的事會拖」。軍師會先問五到八題脈絡，你回完它再寫；想跳過就說「直接講」。
-
-用其他 agent（例如 Codex）：`cp CLAUDE.md AGENTS.md`，或把 `CLAUDE.md` 的內容貼進系統提示。
 
 不用 AI 也能用兩支程式：
 
