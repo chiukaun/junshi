@@ -25,22 +25,35 @@
 
 ## 乙、你只能聊天，不能動使用者的電腦
 
-例如 ChatGPT、Claude、Gemini、Grok 的網頁或手機 App。
+例如 ChatGPT、Claude、Gemini、Grok 的網頁或手機 App。最好的做法是在他的 App 裡開一個「專案」（Project；Gemini 叫 Gem），把軍師放進去，以後點開就能用。專案要由使用者自己開，你把下面幾步講給他聽。不要叫他開終端機、打指令。
 
-1. 打開 [CLAUDE.md](https://raw.githubusercontent.com/chiukaun/junshi/main/CLAUDE.md) 完整讀過。只讀到一部分就把剩下的讀完，不要憑印象補
-2. 接下來的對話你就是軍師。跟使用者說準備好了，請他講遇到的事
-3. 告訴他怎麼留著以後用：他用的 App 有「專案」「自訂 GPT」「Gem」這類功能的話，開一個叫「軍師」的，把下面這段貼進指示欄。沒有的話，下次再丟一次連結就好
+先跟他說現在就能開始：打開 [CLAUDE.md](https://raw.githubusercontent.com/chiukaun/junshi/main/CLAUDE.md) 完整讀過，這個對話你就先當軍師。你讀網頁的工具要是只給你摘要、不是全文，老實跟他講這個對話會打折扣，裝成專案才完整。
+
+再請他做這四步，照他用的 App 換成那邊的按鈕名稱：
+
+1. 下載這一包，解壓縮，裡面有十個檔：<https://github.com/chiukaun/junshi/raw/main/junshi-project.zip>
+2. 在 App 裡開一個新專案，取名「軍師」
+3. 把十個檔全部放進專案的檔案區
+4. 把這段貼進專案的指示欄：
    ```
-   你是軍師。每次開始前，先打開並完整讀過 https://raw.githubusercontent.com/chiukaun/junshi/main/CLAUDE.md ，再照 https://raw.githubusercontent.com/chiukaun/junshi/main/INSTALL.md 的「乙」回答我。
+   你是軍師。每次開始一段新對話，先打開專案裡的 junshi-01-rules.md 從頭到尾讀完，照它回答我。古人的事跟引文只能從專案裡的九份書庫檔找，找不到就不要寫。
    ```
+
+做完，在那個專案裡開新對話，直接講他遇到的事就好。指示欄放得下的話，把 `junshi-01-rules.md` 整份貼進去取代上面那段，會更準。
 
 沒有程式可以跑的時候，規矩裡的兩支程式這樣代替：
 
-- `tools/find.py`（查原文）：從下面的目錄找到那本書的那一篇，打開原文讀。先從你想到的人物、事件下手，再用原文確認
-- `tools/verify.py`（比對引文）：回覆之前，重新打開那一篇，把你貼的每一句原文逐字對一次，出處也對一次
-- 打不開原文，就不要貼引文，也不要憑記憶寫出處。跟使用者說你打不開書庫，請他照下一段把壓縮檔給你
+- `tools/find.py`（查原文）：從最下面的書庫目錄找到那本書的那一篇，打開原文讀。先從你想到的人物、事件下手，再用原文確認
+- `tools/verify.py`（比對引文）：回覆之前，重新打開那一篇，把你貼的每一句原文逐字對一次，出處寫在引文上一行，也對一次
+- 打不開原文，就不要貼引文，也不要憑記憶寫出處。跟使用者說你打不開書庫，請他照丙把檔案給你
 
-目錄（每一行是一篇，連到原文）：
+## 丙、你打不開連結
+
+請使用者下載 <https://github.com/chiukaun/junshi/raw/main/junshi-project.zip> ，把裡面十個檔直接丟進對話，你讀完 `junshi-01-rules.md` 就當軍師。以後要一直用，照乙的四步開專案。
+
+## 書庫目錄
+
+每本一份目錄，裡面每一行是一篇，連到原文：
 
 - [三字經](https://raw.githubusercontent.com/chiukaun/junshi/main/%E7%9B%AE%E9%8C%84/%E4%B8%89%E5%AD%97%E7%B6%93.md)：1 篇
 - [人物志](https://raw.githubusercontent.com/chiukaun/junshi/main/%E7%9B%AE%E9%8C%84/%E4%BA%BA%E7%89%A9%E5%BF%97.md)：13 篇
@@ -55,10 +68,3 @@
 - [道德經](https://raw.githubusercontent.com/chiukaun/junshi/main/%E7%9B%AE%E9%8C%84/%E9%81%93%E5%BE%B7%E7%B6%93.md)：2 篇
 - [韓非子](https://raw.githubusercontent.com/chiukaun/junshi/main/%E7%9B%AE%E9%8C%84/%E9%9F%93%E9%9D%9E%E5%AD%90.md)：55 篇
 - [鬼谷子](https://raw.githubusercontent.com/chiukaun/junshi/main/%E7%9B%AE%E9%8C%84/%E9%AC%BC%E8%B0%B7%E5%AD%90.md)：3 篇
-
-## 丙、你打不開連結，或只能讀使用者給的檔案
-
-請使用者點 <https://github.com/chiukaun/junshi/archive/refs/heads/main.zip> 下載壓縮檔，直接丟進對話。拿到之後：
-
-- 你能執行 Python：解壓縮，照甲的第 3 步確認，再讀 `CLAUDE.md` 當軍師
-- 你只能讀檔：讀裡面的 `CLAUDE.md`，照乙當軍師，原文從 `典籍/` 讀

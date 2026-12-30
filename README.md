@@ -12,6 +12,9 @@ A decision companion that reads thirteen Chinese classics: it asks about your si
 幫我安裝這個軍師，裝好直接開始當我的軍師：https://github.com/chiukaun/junshi
 ```
 
+- 能動你電腦的 AI（Claude Code、Codex 這種）：它會開一個資料夾，把軍師裝在裡面
+- 只能聊天的 AI（ChatGPT、Claude、Gemini 的 App）：它會先在對話裡當軍師，再帶你開一個「專案」，下載[這一包](https://github.com/chiukaun/junshi/raw/main/junshi-project.zip)放進去，以後點開就能用
+
 裝好就直接講你的處境，例如「我剛升主管，以前的同期同事不服我，交代的事會拖」。軍師會先問五到八題，你回完它再寫；想跳過就說「直接講」。
 
 給 AI：安裝步驟在 [INSTALL.md](https://raw.githubusercontent.com/chiukaun/junshi/main/INSTALL.md)，能跑指令的照甲，只能聊天的照乙，打不開連結的照丙。當軍師的規矩在 [CLAUDE.md](https://raw.githubusercontent.com/chiukaun/junshi/main/CLAUDE.md)。
