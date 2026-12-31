@@ -25,7 +25,7 @@
 
 ## 乙、你只能聊天，不能動使用者的電腦
 
-例如 ChatGPT、Claude、Gemini、Grok 的網頁或手機 App。你沒辦法替他裝，最後那幾下要他自己按，你把步驟講給他聽。不要叫他開終端機、打指令，也不要說你已經幫他裝好了。
+例如 ChatGPT、Claude、Gemini、Grok 的網頁或手機 App。能替他裝就直接裝，不能才把步驟講給他聽。不要叫他開終端機、打指令；沒有真的裝好，不要說裝好了。
 
 先跟他說現在就能開始：打開 [CLAUDE.md](https://raw.githubusercontent.com/chiukaun/junshi/main/CLAUDE.md) 完整讀過，這個對話你就先當軍師。你讀網頁的工具要是只給你摘要、不是全文，老實跟他講這個對話會打折扣，裝好才完整。
 
@@ -33,7 +33,13 @@
 
 ### ChatGPT：裝成外掛
 
-把這三步原原本本講給他，下載連結要給他點得開的：
+先試著直接替他裝。使用者開了連接器、給了權限的 ChatGPT，可以從這個連結把軍師裝成外掛：
+
+- 用 <https://github.com/chiukaun/junshi/raw/main/junshi-plugin.zip> 裡的檔，15 個檔原封不動，不要摘要、不要改寫規矩、不要自己重做一份。九份書庫檔少一份，軍師就查不到那幾本書
+- 缺哪個連接器或權限，就跟他講要開哪一個、按哪裡，等他按完再裝。要不要給權限由他決定
+- 裝好之後，跟他說：開一個新對話，按輸入框裡的模型名稱，模型選 GPT-6.3 Astra，思考程度選 High（選不到就選看得到的最高一級），打 `@軍師`，接著講他遇到的事
+
+真的不能替他裝，再把這三步原原本本講給他，下載連結要給他點得開的：
 
 1. 用電腦的瀏覽器下載這個檔，不用解壓縮：<https://github.com/chiukaun/junshi/raw/main/junshi-plugin.zip>
 2. 打開 [chatgpt.com](https://chatgpt.com)，按左邊的「外掛程式」（Plugins），再按「新增 ZIP 檔案」（Add ZIP file），選剛剛下載的檔。跳出安裝或確認就按下去
