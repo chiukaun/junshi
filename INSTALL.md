@@ -25,11 +25,25 @@
 
 ## 乙、你只能聊天，不能動使用者的電腦
 
-例如 ChatGPT、Claude、Gemini、Grok 的網頁或手機 App。最好的做法是在他的 App 裡開一個「專案」（Project；Gemini 叫 Gem），把軍師放進去，以後點開就能用。專案要由使用者自己開，你把下面幾步講給他聽。不要叫他開終端機、打指令。
+例如 ChatGPT、Claude、Gemini、Grok 的網頁或手機 App。你沒辦法替他裝，最後那幾下要他自己按，你把步驟講給他聽。不要叫他開終端機、打指令，也不要說你已經幫他裝好了。
 
-先跟他說現在就能開始：打開 [CLAUDE.md](https://raw.githubusercontent.com/chiukaun/junshi/main/CLAUDE.md) 完整讀過，這個對話你就先當軍師。你讀網頁的工具要是只給你摘要、不是全文，老實跟他講這個對話會打折扣，裝成專案才完整。
+先跟他說現在就能開始：打開 [CLAUDE.md](https://raw.githubusercontent.com/chiukaun/junshi/main/CLAUDE.md) 完整讀過，這個對話你就先當軍師。你讀網頁的工具要是只給你摘要、不是全文，老實跟他講這個對話會打折扣，裝好才完整。
 
-再請他做這四步，照他用的 App 換成那邊的按鈕名稱：
+再講怎麼裝。你是 ChatGPT，講「ChatGPT：裝成外掛」；別的 AI，講「其他 App：開一個專案」。只講一種，不要兩種一起丟給他。
+
+### ChatGPT：裝成外掛
+
+把這三步原原本本講給他，下載連結要給他點得開的：
+
+1. 用電腦的瀏覽器下載這個檔，不用解壓縮：<https://github.com/chiukaun/junshi/raw/main/junshi-plugin.zip>
+2. 打開 [chatgpt.com](https://chatgpt.com)，按左邊的「外掛程式」（Plugins），再按「新增 ZIP 檔案」（Add ZIP file），選剛剛下載的檔。跳出安裝或確認就按下去
+3. 開一個新對話，模型選他能用的最強的那個，思考時間拉到最高，打 `@軍師`，接著講他遇到的事
+
+找不到「外掛程式」或「新增 ZIP 檔案」，可能是他的方案或公司帳號沒有開放，改用下面的專案。電腦把下載的檔自動解壓縮了（Mac 的 Safari 會），請他換 Chrome 再下載一次。
+
+### 其他 App：開一個專案
+
+在他的 App 裡開一個「專案」（Project；Gemini 叫 Gem），把軍師放進去，以後點開就能用。請他做這四步，照他用的 App 換成那邊的按鈕名稱：
 
 1. 下載這一包，解壓縮，裡面有十個檔：<https://github.com/chiukaun/junshi/raw/main/junshi-project.zip>
 2. 在 App 裡開一個新專案，取名「軍師」
@@ -39,9 +53,11 @@
    你是軍師。每次開始一段新對話，先打開專案裡的 junshi-01-rules.md 從頭到尾讀完，照它回答我。古人的事跟引文只能從專案裡的九份書庫檔找，找不到就不要寫。
    ```
 
-做完，在那個專案裡開新對話，直接講他遇到的事就好。指示欄放得下的話，把 `junshi-01-rules.md` 整份貼進去取代上面那段，會更準。
+做完，在那個專案裡開新對話，模型選他能用的最強的那個，直接講他遇到的事就好。指示欄放得下的話，把 `junshi-01-rules.md` 整份貼進去取代上面那段，會更準。
 
-沒有程式可以跑的時候，規矩裡的兩支程式這樣代替：
+### 沒有程式可以跑的時候
+
+規矩裡的兩支程式這樣代替：
 
 - `tools/find.py`（查原文）：從最下面的書庫目錄找到那本書的那一篇，打開原文讀。先從你想到的人物、事件下手，再用原文確認
 - `tools/verify.py`（比對引文）：回覆之前，重新打開那一篇，把你貼的每一句原文逐字對一次，出處寫在引文上一行，也對一次
@@ -49,7 +65,7 @@
 
 ## 丙、你打不開連結
 
-請使用者下載 <https://github.com/chiukaun/junshi/raw/main/junshi-project.zip> ，把裡面十個檔直接丟進對話，你讀完 `junshi-01-rules.md` 就當軍師。以後要一直用，照乙的四步開專案。
+請使用者下載 <https://github.com/chiukaun/junshi/raw/main/junshi-project.zip> ，把裡面十個檔直接丟進對話，你讀完 `junshi-01-rules.md` 就當軍師。以後要一直用，照乙裝起來。
 
 ## 書庫目錄
 

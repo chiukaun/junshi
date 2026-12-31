@@ -13,7 +13,11 @@ A decision companion that reads thirteen Chinese classics: it asks about your si
 ```
 
 - 能動你電腦的 AI（Claude Code、Codex 這種）：它會開一個資料夾，把軍師裝在裡面
-- 只能聊天的 AI（ChatGPT、Claude、Gemini 的 App）：它會先在對話裡當軍師，再帶你開一個「專案」，下載[這一包](https://github.com/chiukaun/junshi/raw/main/junshi-project.zip)放進去，以後點開就能用
+- ChatGPT：它會先在對話裡當軍師，再帶你裝成外掛。也可以現在自己裝，用電腦的瀏覽器做三步：
+  1. 下載[軍師外掛](https://github.com/chiukaun/junshi/raw/main/junshi-plugin.zip)，不用解壓縮
+  2. 打開 [chatgpt.com](https://chatgpt.com)，左邊「外掛程式」→「新增 ZIP 檔案」，選剛剛下載的檔
+  3. 開新對話，選你能用的最強的模型，打 `@軍師`，講你遇到的事
+- 其他只能聊天的 AI（Claude、Gemini 的 App）：它會先在對話裡當軍師，再帶你開一個「專案」，下載[這一包](https://github.com/chiukaun/junshi/raw/main/junshi-project.zip)放進去，以後點開就能用
 
 裝好就直接講你的處境，例如「我剛升主管，以前的同期同事不服我，交代的事會拖」。軍師會先問五到八題，你回完它再寫；想跳過就說「直接講」。
 
