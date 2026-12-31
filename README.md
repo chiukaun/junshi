@@ -13,7 +13,7 @@ A decision companion that reads thirteen Chinese classics: it asks about your si
 ```
 
 - 能動你電腦的 AI（Claude Code、Codex 這種）：它會開一個資料夾，把軍師裝在裡面
-- ChatGPT：開好連接器、給它權限，它就能從這個連結直接把軍師裝成外掛。它裝不了的時候，用電腦的瀏覽器自己做三步：
+- ChatGPT：先在「外掛程式」裡連好 GitHub，它就能從這個連結直接把軍師裝成外掛。沒有 GitHub 帳號，或它裝不了，用電腦的瀏覽器自己做三步：
   1. 下載[軍師外掛](https://github.com/chiukaun/junshi/raw/main/junshi-plugin.zip)，不用解壓縮
   2. 打開 [chatgpt.com](https://chatgpt.com)，左邊「外掛程式」→「新增 ZIP 檔案」，選剛剛下載的檔
   3. 開新對話，模型選 GPT-6.3 Astra、思考程度選 High，打 `@軍師`，講你遇到的事
